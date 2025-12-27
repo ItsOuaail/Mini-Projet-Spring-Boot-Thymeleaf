@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Scolaire - Accueil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="app-header">
+        <div class="logo-img">
+            <i class="fas fa-graduation-cap" style="font-size: 3rem; color: #667eea;"></i>
+        </div>
+        <div>
+            <h1 class="app-title">Système de Gestion Scolaire</h1>
+            <p class="mb-0">Plateforme de gestion des élèves, filières et cours</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Card Élèves -->
+        <div class="col-md-4">
+            <div class="card home-card" onclick="window.location.href='/eleves'">
+                <div class="card-body">
+                    <i class="fas fa-user-graduate text-primary"></i>
+                    <h3 class="card-title mt-3">Élèves</h3>
+                    <p class="card-text">Gérer les élèves, leurs informations et inscriptions</p>
+                    <a href="/eleves" class="btn btn-primary">Accéder</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Filières -->
+        <div class="col-md-4">
+            <div class="card home-card" onclick="window.location.href='/filieres'">
+                <div class="card-body">
+                    <i class="fas fa-sitemap text-success"></i>
+                    <h3 class="card-title mt-3">Filières</h3>
+                    <p class="card-text">Gérer les filières et leurs spécialités</p>
+                    <a href="/filieres" class="btn btn-success">Accéder</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Cours -->
+        <div class="col-md-4">
+            <div class="card home-card" onclick="window.location.href='/cours'">
+                <div class="card-body">
+                    <i class="fas fa-book text-warning"></i>
+                    <h3 class="card-title mt-3">Cours</h3>
+                    <p class="card-text">Gérer les cours et leurs contenus</p>
+                    <a href="/cours" class="btn btn-warning">Accéder</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistiques rapides -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Accès Rapide</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-4">
+                            <a href="/eleves/add" class="btn btn-outline-primary w-100 mb-2">
+                                <i class="fas fa-user-plus"></i> Ajouter un Élève
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="/filieres/add" class="btn btn-outline-success w-100 mb-2">
+                                <i class="fas fa-plus-circle"></i> Ajouter une Filière
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="/cours/add" class="btn btn-outline-warning w-100 mb-2">
+                                <i class="fas fa-book-medical"></i> Ajouter un Cours
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

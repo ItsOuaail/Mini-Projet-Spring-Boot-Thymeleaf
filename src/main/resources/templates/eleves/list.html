@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Élèves</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="app-header">
+        <div class="logo-img">
+            <i class="fas fa-user-graduate" style="font-size: 3rem; color: #667eea;"></i>
+        </div>
+        <h1 class="app-title">Gestion des Élèves</h1>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="/"><i class="fas fa-home"></i> Accueil</a>
+        <a href="/eleves" class="active"><i class="fas fa-user-graduate"></i> Élèves</a>
+        <a href="/filieres"><i class="fas fa-sitemap"></i> Filières</a>
+        <a href="/cours"><i class="fas fa-book"></i> Cours</a>
+    </div>
+
+    <h2><i class="fas fa-list"></i> Liste des Élèves</h2>
+    <a href="/eleves/add" class="btn btn-primary mb-3">
+        <i class="fas fa-user-plus"></i> Ajouter un Élève
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom Complet</th>
+            <th>Filière</th>
+            <th>N° Inscription</th>
+            <th>Cours Suivis</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="eleve : ${eleves}">
+            <td th:text="${eleve.id}"></td>
+            <td>
+                <strong th:text="${eleve.nom + ' ' + eleve.prenom}"></strong>
+            </td>
+            <td>
+                        <span th:if="${eleve.filiere != null}"
+                              class="badge bg-primary"
+                              th:text="${eleve.filiere.nom}"></span>
+                <span th:if="${eleve.filiere == null}"
+                      class="badge bg-secondary">Non affecté</span>
+            </td>
+            <td>
+                        <span th:if="${eleve.dossierAdministratif != null}"
+                              class="badge bg-success"
+                              th:text="${eleve.dossierAdministratif.numeroInscription}"></span>
+                <span th:if="${eleve.dossierAdministratif == null}"
+                      class="badge bg-danger">N/A</span>
+            </td>
+            <td>
+                <span class="badge bg-info" th:text="${eleve.cours.size()}"></span>
+            </td>
+            <td>
+                <a th:href="@{/eleves/details/{id}(id=${eleve.id})}"
+                   class="btn btn-info btn-sm" title="Détails">
+                    <i class="fas fa-eye"></i>
+                </a>
+                <a th:href="@{/eleves/edit/{id}(id=${eleve.id})}"
+                   class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <a th:href="@{/eleves/delete/{id}(id=${eleve.id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet élève ?')"
+                   title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${#lists.isEmpty(eleves)}" class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Aucun élève disponible. Ajoutez-en un !
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

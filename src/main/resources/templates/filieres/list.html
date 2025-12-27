@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Filières</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <div class="app-header">
+        <div class="logo-img">
+            <i class="fas fa-sitemap" style="font-size: 3rem; color: #667eea;"></i>
+        </div>
+        <h1 class="app-title">Gestion des Filières</h1>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <a href="/"><i class="fas fa-home"></i> Accueil</a>
+        <a href="/eleves"><i class="fas fa-user-graduate"></i> Élèves</a>
+        <a href="/filieres" class="active"><i class="fas fa-sitemap"></i> Filières</a>
+        <a href="/cours"><i class="fas fa-book"></i> Cours</a>
+    </div>
+
+    <h2><i class="fas fa-list"></i> Liste des Filières</h2>
+    <a href="/filieres/add" class="btn btn-primary mb-3">
+        <i class="fas fa-plus"></i> Ajouter une Filière
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>Nombre d'Élèves</th>
+            <th>Nombre de Cours</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="filiere : ${filieres}">
+            <td th:text="${filiere.id}"></td>
+            <td><span class="badge bg-primary" th:text="${filiere.code}"></span></td>
+            <td th:text="${filiere.nom}"></td>
+            <td>
+                <span class="badge bg-info" th:text="${filiere.eleves.size()}"></span>
+            </td>
+            <td>
+                <span class="badge bg-success" th:text="${filiere.cours.size()}"></span>
+            </td>
+            <td>
+                <a th:href="@{/filieres/details/{id}(id=${filiere.id})}"
+                   class="btn btn-info btn-sm" title="Détails">
+                    <i class="fas fa-eye"></i>
+                </a>
+                <a th:href="@{/filieres/edit/{id}(id=${filiere.id})}"
+                   class="btn btn-warning btn-sm" title="Modifier">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <a th:href="@{/filieres/delete/{id}(id=${filiere.id})}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette filière ?')"
+                   title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${#lists.isEmpty(filieres)}" class="alert alert-info">
+        <i class="fas fa-info-circle"></i> Aucune filière disponible. Ajoutez-en une !
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
